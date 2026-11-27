@@ -53,6 +53,20 @@ def get_default_root_dir():
         return None
 
 
+def apply_trial(config, trial):
+    """For repeated independent runs: write to <stage_dir>/trial_<trial> and seed with seed + trial.
+    With `trial_input_dir: true` in the config, also read from <input_dir>/trial_<trial>
+    (for stages downstream of a trialled stage, e.g. track building on each GNN trial)."""
+    if trial is None:
+        return config
+    config["stage_dir"] = os.path.join(config["stage_dir"], f"trial_{trial}")
+    if config.get("trial_input_dir"):
+        config["input_dir"] = os.path.join(config["input_dir"], f"trial_{trial}")
+    config["trial"] = trial
+    config["seed"] = config.get("seed", 0) + trial
+    return config
+
+
 def load_config_and_checkpoint(config_path, default_root_dir):
     # Check if there is a checkpoint to load
     checkpoint = (
@@ -153,12 +167,21 @@ def get_trainer(config, default_root_dir):
     )
     checkpoint_callback.CHECKPOINT_NAME_LAST = f"last-{filename_suffix}"
 
+    # "last" above is only rewritten when a new best is saved, so it can lag behind;
+    # this one keeps the true latest epoch for resuming after a time-limit kill
+    latest_callback = ModelCheckpoint(
+        dirpath=os.path.join(config["stage_dir"], "artifacts"),
+        filename="latest-{epoch}",
+        monitor=None,
+        save_top_k=1,
+    )
+
     return Trainer(
         accelerator=accelerator,
         devices=devices,
         num_nodes=config["nodes"],
         max_epochs=config["max_epochs"],
-        callbacks=[checkpoint_callback],
+        callbacks=[checkpoint_callback, latest_callback],
         logger=logger,
         precision=config.get("precision", 32),
         strategy=DDPStrategy(find_unused_parameters=False, static_graph=True),

@@ -31,7 +31,7 @@ import logging
 from pytorch_lightning import LightningModule
 import torch
 
-from .core_utils import str_to_class, find_latest_checkpoint
+from .core_utils import str_to_class, find_latest_checkpoint, apply_trial
 from acorn.utils.loading_utils import add_variable_name_prefix_in_config
 
 
@@ -55,7 +55,7 @@ def main(config_file, verbose, checkpoint, dataset):
     evaluate(config_file, verbose, checkpoint, dataset)
 
 
-def evaluate(config_file, verbose=None, checkpoint=None, dataset="valset"):
+def evaluate(config_file, verbose=None, checkpoint=None, dataset="valset", trial=None):
     # set up logging
     if verbose:
         logging.basicConfig(level=logging.DEBUG)
@@ -65,6 +65,7 @@ def evaluate(config_file, verbose=None, checkpoint=None, dataset="valset"):
     # load config
     with open(config_file, "r") as f:
         config = yaml.load(f, Loader=yaml.FullLoader)
+    config = apply_trial(config, trial)
 
     # load stage
     stage = config["stage"]

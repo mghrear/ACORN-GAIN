@@ -29,12 +29,13 @@ try:
 except ImportError:
     wandb = None
 
-from pytorch_lightning import LightningModule
+from pytorch_lightning import LightningModule, seed_everything
 
 from .core_utils import (
     str_to_class,
     get_trainer,
     get_stage_module,
+    apply_trial,
 )
 from acorn.utils.loading_utils import add_variable_name_prefix_in_config
 
@@ -81,10 +82,14 @@ def train(
     sweep=False,
     checkpoint_resume_dir=None,
     load_only_model_parameters=False,
+    trial=None,
 ):
     # load config
     with open(config_file, "r") as f:
         config = yaml.load(f, Loader=yaml.FullLoader)
+    config = apply_trial(config, trial)
+    if "seed" in config:
+        seed_everything(config["seed"], workers=True)
     if not config.get("variable_with_prefix"):
         config = add_variable_name_prefix_in_config(config)
 

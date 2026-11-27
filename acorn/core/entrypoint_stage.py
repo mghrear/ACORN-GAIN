@@ -23,8 +23,20 @@ def cli():
     type=bool,
     help="Load only model parameters from checkpoint instead of the full training states",
 )
+@click.option(
+    "--trial",
+    "-t",
+    default=None,
+    type=int,
+    help="Trial index for independent repeated runs: uses <stage_dir>/trial_<n> and seed + n",
+)
 def train(
-    config_file, checkpoint, sweep, checkpoint_resume_dir, load_only_model_parameters
+    config_file,
+    checkpoint,
+    sweep,
+    checkpoint_resume_dir,
+    load_only_model_parameters,
+    trial,
 ):
     train_stage.train(
         config_file,
@@ -32,6 +44,7 @@ def train(
         sweep,
         checkpoint_resume_dir,
         load_only_model_parameters,
+        trial,
     )
 
 
@@ -41,8 +54,11 @@ def train(
 @click.option(
     "--checkpoint", "-c", default=None, help="Checkpoint to use for inference"
 )
-def infer(config_file, verbose, checkpoint):
-    infer_stage.infer(config_file, verbose, checkpoint)
+@click.option(
+    "--trial", "-t", default=None, type=int, help="Trial index (<stage_dir>/trial_<n>)"
+)
+def infer(config_file, verbose, checkpoint, trial):
+    infer_stage.infer(config_file, verbose, checkpoint, trial)
 
 
 @cli.command()
@@ -52,8 +68,11 @@ def infer(config_file, verbose, checkpoint):
     "--checkpoint", "-c", default=None, help="Checkpoint to use for evaluation"
 )
 @click.option("--dataset", "-d", default="valset", help="Dataset to use for evaluation")
-def eval(config_file, verbose, checkpoint, dataset):
-    eval_stage.evaluate(config_file, verbose, checkpoint, dataset)
+@click.option(
+    "--trial", "-t", default=None, type=int, help="Trial index (<stage_dir>/trial_<n>)"
+)
+def eval(config_file, verbose, checkpoint, dataset, trial):
+    eval_stage.evaluate(config_file, verbose, checkpoint, dataset, trial)
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ import torch
 from pytorch_lightning import Trainer
 from pytorch_lightning import LightningModule
 
-from .core_utils import str_to_class, find_latest_checkpoint
+from .core_utils import str_to_class, find_latest_checkpoint, apply_trial
 from acorn.utils.loading_utils import add_variable_name_prefix_in_config
 
 
@@ -49,7 +49,7 @@ def main(config_file, verbose, checkpoint):
     infer(config_file, verbose, checkpoint)
 
 
-def infer(config_file, verbose=None, checkpoint=None):
+def infer(config_file, verbose=None, checkpoint=None, trial=None):
     # set up logging
     if verbose:
         logging.basicConfig(level=logging.DEBUG)
@@ -59,6 +59,7 @@ def infer(config_file, verbose=None, checkpoint=None):
     # load config
     with open(config_file, "r") as f:
         config = yaml.load(f, Loader=yaml.FullLoader)
+    config = apply_trial(config, trial)
     if not config.get("variable_with_prefix"):
         config = add_variable_name_prefix_in_config(config)
 
