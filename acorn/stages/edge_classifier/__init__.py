@@ -24,6 +24,7 @@ from .models.jittable_gnn import (
     RecurrentInteractionGNN2,
     ChainedInteractionGNN2,
 )
+from .models.gain_gnn import GAIN
 
 __all__ = [
     "InteractionGNN",
@@ -35,4 +36,5 @@ __all__ = [
     "RecurrentInteractionGNN",
     "RecurrentInteractionGNN2",
     "ChainedInteractionGNN2",
+    "GAIN",
 ]
