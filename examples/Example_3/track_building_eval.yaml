@@ -24,5 +24,3 @@ plots:
 matching_fraction: 0.5
 matching_style: DM
 min_track_length: 3
-target_tracks:
-  pt: [900, .inf]
