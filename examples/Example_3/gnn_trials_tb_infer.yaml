@@ -1,0 +1,23 @@
+# CommonFramework configuration
+# Track building on each baseline GNN trial: run with --trial N
+# (reads gnn_trials/trial_N/testset, writes gnn_trials_tb/trial_N/)
+stage: track_building
+model: FastWalkthrough
+input_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/gnn_trials/ # Trials parent dir of the GNN stage
+stage_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/gnn_trials_tb/ # Trials parent dir; --trial N uses trial_N/
+trial_input_dir: true # --trial N also appends trial_N to input_dir
+
+# Dataset parameters
+data_split: [0, 0, 500] # Testset only (GNN trials were only inferred on the testset)
+
+max_workers: 1 # safe, changing will risk too many pids resulting in core dump
+
+score_cut_cc: 0.1
+
+score_cut_walk:
+  min: 0.4
+  add: 0.7
+
+lookback: true
+
+walk_mode: 2

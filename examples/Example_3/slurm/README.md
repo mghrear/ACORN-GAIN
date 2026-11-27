@@ -14,3 +14,7 @@ Baseline pipeline, in order:
 | `gnn_infer.sbatch` | `acorn infer gnn_infer.yaml` |
 | `tb_infer.sbatch` | `acorn infer track_building_infer.yaml` |
 | `tb_eval.sbatch` | `acorn eval track_building_eval.yaml -d testset` |
+
+Multi-trial study (`acorn ... --trial N`): `trials_train.sbatch` (one trial, launched for all trials by
+`submit_trials.sh`), `trials_infer.sbatch`, `trials_metrics.sbatch` and `trials_tb.sbatch`; usage is in
+each script's header.

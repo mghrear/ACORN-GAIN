@@ -1,0 +1,29 @@
+# CommonFramework configuration
+# Track building eval on each baseline GNN trial: run with --trial N -d testset
+# (reads/writes gnn_trials_tb/trial_N/)
+stage: track_building
+model: FastWalkthrough
+input_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/gnn_trials/ # Trials parent dir of the GNN stage
+stage_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/gnn_trials_tb/ # Trials parent dir; --trial N uses trial_N/
+trial_input_dir: true # --trial N also appends trial_N to input_dir
+
+# Dataset parameters
+data_split: [0, 0, 500] # Testset only
+
+target_tracks:
+    pt: [900, .inf]
+    nhits: [3, .inf]
+
+plots:
+  tracking_efficiency:
+    title: Example 3 Track Reconstruction Efficiency
+    variables:
+      pt:
+        pt_units: MeV
+        x_lim: [900, 20000]
+        y_lim: [0, 1.3]
+        x_label: $p_T [MeV]$
+
+matching_fraction: 0.5
+matching_style: DM
+min_track_length: 3

@@ -1,0 +1,11 @@
+stage: edge_classifier
+model: InteractionGNN
+input_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/metric_learning/ # Should contain the files used in training and inference
+stage_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/gnn_trials/ # Trials parent dir; run with --trial N to use trial_N/
+project: CF_Example_3_GNN # Used in logging
+accelerator: gpu
+devices: 1
+nodes: 1
+
+# Testset only (~4GB per trial); the checkpoint's own data_split is [900, 499, 500]
+data_split: [0, 0, 500] # Number of [training, validation, testing] examples
