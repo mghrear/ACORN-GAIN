@@ -1,0 +1,17 @@
+# Data downloaded by data_setup.sh and outputs of the pipeline stages
+trackml_data/
+trackml_detector_csv/
+feature_store/
+metric_learning/
+gnn/
+fastwalkthrough/
+*_trials/*
+!*_trials/test_metrics.csv
+*_trials_tb/
+tb_eff_cache/
+
+# Logs: Slurm jobs, multi-trial jobs, Lightning
+*.out
+*.err
+trial_logs/
+lightning_logs/
