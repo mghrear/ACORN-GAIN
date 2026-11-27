@@ -217,7 +217,10 @@ def evaluate_labelled_graph(
         matching_df["is_matched"] = matching_df["is_reconstructed"] = (
             matching_df.purity_reco >= matching_fraction
         ) & (matching_df.eff_true >= matching_fraction)
-
+    elif matching_style == "DM":
+        matching_df["is_matched"] = matching_df["is_reconstructed"] = (
+            matching_df.purity_reco > matching_fraction
+        ) & (matching_df.eff_true > matching_fraction)
     return matching_df
 
 

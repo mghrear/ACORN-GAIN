@@ -1,14 +1,14 @@
 stage: edge_classifier
 model: InteractionGNN
-input_dir: MY_DATA_DIR/Example_3/metric_learning/ # Should contain the files used in training and inference
-stage_dir: MY_DATA_DIR/Example_3/gnn/ # A directory to be created that will store logs, artifacts, and output data
+input_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/metric_learning/ # Should contain the files used in training and inference
+stage_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/gnn/ # A directory to be created that will store logs, artifacts, and output data
 project: CF_Example_3_GNN # Used in logging
 accelerator: gpu
 devices: 1
 nodes: 1
-
+num_workers: [4, 4, 4]
 # Dataset parameters
-data_split: [80, 10, 10] # Number of [training, validation, testing] examples
+data_split: [900, 499, 500] # Number of [training, validation, testing] examples
 # input_cut: 0.2
 
 # Truth and weighting parameters. Syntax is...
@@ -20,33 +20,33 @@ weighting:
   - weight: 1.
     conditions:
       y: True
-      pt: [1000., .inf]
+      pt: [900., .inf]
       nhits: [3, .inf]
 
 # A list of hard cut conditions. Any hits not passing these conditions will be removed from the training and validation dataset.
 # By definition, noise will not pass any of these cuts, so any hard cuts will remove noise.
 hard_cuts:
-  pt: [1000., .inf]
+
 
 # Model parameters
-edge_cut: 0.5
+edge_cut: 0.45
 node_features: [r,  phi, z]
 node_scales: [1000, 3.14,  1000]
-hidden: 128
-n_graph_iters: 8
-nb_node_layer: 2
-nb_edge_layer: 2
+hidden: 256
+n_graph_iters: 5
+nb_node_layer: 3
+nb_edge_layer: 4
 layernorm: True
 batchnorm: False
 aggregation: sum
 hidden_activation: SiLU
-output_activation: Tanh
+output_activation: GELU
 
 # Training parameters
-warmup: 5
+warmup: 10
 ratio: 5
 scheduler: StepLR
-lr: 0.001
-factor: 0.9
+lr: 0.002
+factor: 0.95
 patience: 10
-max_epochs: 100
+max_epochs: 200

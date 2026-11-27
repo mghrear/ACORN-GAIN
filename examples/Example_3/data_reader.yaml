@@ -1,9 +1,9 @@
 # CommonFramework configuration
 stage: data_reading
 model: TrackMLReader
-input_dir: MY_DATA_DIR/Example_3/trackml_100_events
-stage_dir: MY_DATA_DIR/Example_3/feature_store/
-detector_path: MY_DATA_DIR/Example_3/detectors.csv
+input_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/trackml_data/
+stage_dir: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/feature_store/
+detector_path: /home/groups/laurenat/majd/GNN/acorn/examples/Example_3/trackml_detector_csv/detector.csv
 max_workers: 8
 
 # Feature Configurations

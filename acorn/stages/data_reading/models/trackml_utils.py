@@ -368,5 +368,5 @@ class Detector_Pixel_Size(object):
     def _extract_all_size(self):
         for i, r in self.detector.iterrows():
             v, l, m = tuple(map(int, (r.volume_id, r.layer_id, r.module_id)))
-            self.all_s[v, l, m, 0] = r.pitch_u
-            self.all_s[v, l, m, 1] = r.pitch_v
+            self.all_s[v, l, m, 0] = r.pitchX
+            self.all_s[v, l, m, 1] = r.pitchY

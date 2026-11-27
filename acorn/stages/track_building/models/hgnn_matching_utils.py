@@ -268,6 +268,11 @@ def evaluate_tracking(
         matching_df["reconstructed"] = matching_df.pid.isin(
             matching_df.pid[matching_df["matched"]]
         )
+    elif style == "DM":
+        matching_df["reconstructed"] = (
+            matching_df["efficiency"] > matching_fraction
+        ) & (matching_df["purity"] > matching_fraction)
+        matching_df["matched"] = matching_df["reconstructed"]
     else:
         raise ValueError("Undefined style!")
 
